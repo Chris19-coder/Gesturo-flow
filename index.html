@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation | Your Business on Autopilot</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-dark: #0B0C10;
+            --bg-darker: #050608;
+            --text-main: #FFFFFF;
+            --text-muted: #8E9299;
+            --accent-blue: #45A29E;
+            --accent-cyan: #66FCF1;
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- LAYOUT ARCHITECTURE --- */
+        .page-wrapper {
+            display: flex;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Left Side: Sticky Robot */
+        .sticky-visual {
+            width: 50%;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1c23 0%, var(--bg-dark) 70%);
+        }
+
+        .robot-canvas-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Placeholder styling until Spline is added */
+        .spline-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--accent-blue);
+            opacity: 0.3;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Right Side: Scrolling Text */
+        .scrolling-content {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .content-block {
+            max-width: 550px;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 span {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 20px rgba(102, 252, 241, 0.4);
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* --- UI ELEMENTS --- */
+        .cta-button {
+            background-color: var(--accent-cyan);
+            color: var(--bg-dark);
+            font-size: 1.125rem;
+            font-weight: 600;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 252, 241, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 252, 241, 0.5);
+            background-color: #ffffff;
+        }
+
+        .cta-button.outline {
+            background-color: transparent;
+            color: var(--accent-cyan);
+            border: 2px solid var(--accent-cyan);
+            box-shadow: none;
+        }
+
+        .cta-button.outline:hover {
+            background-color: var(--accent-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 20px rgba(102, 252, 241, 0.4);
+        }
+
+        /* --- FORM STYLING --- */
+        .lead-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: var(--bg-darker);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(69, 162, 158, 0.2);
+        }
+
+        .lead-form input {
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--text-main);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .lead-form input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.2);
+        }
+
+        /* --- RESPONSIVE DESIGN (MOBILE) --- */
+        @media (max-width: 768px) {
+            .page-wrapper {
+                flex-direction: column;
+            }
+
+            .sticky-visual {
+                width: 100%;
+                height: 50vh; 
+                position: relative; /* Un-pins the container so it stacks naturally */
+                border-bottom: 1px solid rgba(69, 162, 158, 0.2);
+            }
+
+            .scrolling-content {
+                width: 100%;
+            }
+
+            section {
+                min-height: 80vh;
+                height: auto;
+                padding: 4rem 5%;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="page-wrapper">
+        
+        <div class="sticky-visual">
+            <div class="robot-canvas-container">
+                <div class="spline-placeholder">
+                    <span>3D Model Render Zone</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scrolling-content">
+            
+            <section id="section-hero">
+                <div class="content-block">
+                    <h1>Your Business on <span>Autopilot.</span></h1>
+                    <p>Meet the 24/7 AI Assistant that captures leads, answers questions, and books clients while you sleep.</p>
+                    <button class="cta-button">Get a Free Demo</button>
+                </div>
+            </section>
+
+            <section id="section-stretch">
+                <div class="content-block">
+                    <h2>Handle 100+ Customers at Once.</h2>
+                    <p>Scale your local business customer support instantly. Our AI handles simultaneous inquiries perfectly, ensuring no lead is ever left waiting, without you needing to hire additional staff.</p>
+                </div>
+            </section>
+
+            <section id="section-point">
+                <div class="content-block">
+                    <h2>Seamless Messaging Integration.</h2>
+                    <p>Meet your customers where they already are. Our systems connect natively to WhatsApp, Instagram Direct Messages, Facebook Messenger, and your local website widget.</p>
+                </div>
+            </section>
+
+            <section id="section-presentation">
+                <div class="content-block">
+                    <h2>More Revenue. Zero Effort.</h2>
+                    <p>Automate your booking pipeline. The AI qualifies leads and drops secure booking links directly in the chat.</p>
+                    
+                    <form class="lead-form" onsubmit="event.preventDefault();">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Work Email" required>
+                        <button type="submit" class="cta-button outline">Start Your Build</button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.scrolling-content section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5 
+            };
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const activeSectionId = entry.target.id;
+                        
+                        switch (activeSectionId) {
+                            case 'section-hero':
+                                triggerRobotHero();
+                                break;
+                            case 'section-stretch':
+                                triggerRobotStretch();
+                                break;
+                            case 'section-point':
+                                triggerRobotPoint();
+                                break;
+                            case 'section-presentation':
+                                triggerRobotPresentation();
+                                break;
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+        });
+
+        /* --- SPLINE API TRIGGER HOOKS --- */
+        function triggerRobotHero() {
+            console.log("📍 Active: Hero Section -> Triggering Idle/Wave Animation.");
+        }
+
+        function triggerRobotStretch() {
+            console.log("📍 Active: Stretch Section -> Triggering Multi-tasking/Stretch Animation.");
+        }
+
+        function triggerRobotPoint() {
+            console.log("📍 Active: Point Section -> Triggering Pointing at Chat Widget Animation.");
+        }
+
+        function triggerRobotPresentation() {
+            console.log("📍 Active: Presentation Section -> Triggering Revenue/Success Animation.");
+        }
+    </script>
+</body>
+</html>
